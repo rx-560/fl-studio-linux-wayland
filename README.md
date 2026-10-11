@@ -23,7 +23,6 @@ Current stack:
 | SerumFX crash when enabling effects | giang17 D2D/DComp Wine |
 | Corrosion / Dark Sky black UI | WebView2 runtime |
 | Embedded Serum movement corruption | Enable "Detach All Plugins" |
-| WebView2 causing terrible frame pacing | Do not force `--disable-gpu` |
 | Wine file dialogs reopening sorted by name | shell32 default-sort patch (Modified, newest first)
 
 ## Wine base
