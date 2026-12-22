@@ -1,7 +1,7 @@
 # Setup
 
-These instructions reproduce the setup used to run FL Studio 20 under
-Wine on Wayland with the fixes in this repository.
+These instructions help reproduce the setup I'm using to run FL Studio 20 under
+Wine on Wayland, using the fixes in this repository.
 
 The commands below assume Fish shell and use these paths:
 
@@ -20,6 +20,8 @@ Adjust paths as needed.
 
 You need the normal Wine build dependencies, including both 64-bit and
 32-bit development libraries for a traditional multilib build.
+The 32-bit companion is needed to support 32-bit Windows applications
+and plugins.
 
 You also need:
 
@@ -29,7 +31,7 @@ You also need:
 - clang
 - xcb
 - xcb-util-cursor
-- winetricks
+- winetricks (recent version, for WebView2 installation)
 
 This setup was tested with:
 
@@ -38,6 +40,17 @@ This setup was tested with:
   `a05cc9f2603462e8d43f5e5de05e5d4ef853e1ff`
 - xwayland-satellite PR 500 base:
   `d8832532bcf15a5f0173afeca05735d17011555a`
+
+The instructions below describe a tested configuration. Other Wine
+versions and configurations may require different patches or adjustments.
+
+### Optional audio configuration
+
+If you use PipeWire and experience audio crackling, dropouts, or
+underruns, you can use [PipeASIO](https://m0n7y5.github.io/pipeasio/)
+as an alternative ASIO driver for Wine.
+
+PipeASIO is optional and is not required to run FL Studio.
 
 ## 2. Clone this repository
 
@@ -222,7 +235,7 @@ The desktop entry is normally located at:
 
 Set:
 
-    Exec=/home/YOUR_USER/.local/bin/flstudio
+    Exec=/home/<USERNAME>/.local/bin/flstudio
 
 For example, with `$HOME` expanded automatically:
 
@@ -249,6 +262,25 @@ detached plugins (atleast in niri). You can therefore either enable `Detach all 
 or enable detaching individually for plugins that benefit from it.
 
 
+## 8. Audio crackling and latency
+
+If you're using PipeWire and experience audio crackling, dropouts, or
+audio underruns, consider installing
+[PipeASIO](https://m0n7y5.github.io/pipeasio/).
+
+PipeASIO provides an ASIO driver for Wine that connects directly to
+PipeWire.
+
+After installation, select **PipeASIO** under
+`Options > Audio settings > Device` in FL Studio.
+
+If you're experiencing crackling or xruns, also try disabling
+**Mix in buffer switch** under
+`Options > Audio settings > Input / output`.
+
+Refer to the [PipeASIO documentation](https://m0n7y5.github.io/pipeasio/)
+for installation instructions and additional configuration options.
+
 ## What each fix does
 | Problem | Fix |
 | --- | --- |
@@ -259,6 +291,7 @@ or enable detaching individually for plugins that benefit from it.
 | Embedded Serum rendering corruption | Detach all plugins |
 | Very poor frame pacing with WebView2 | Do not force `--disable-gpu` |
 | Wine file dialogs open sorted by name | Optional shell32 default-sort patch (Modified, newest first) |
+| Audio crackling and underruns | Install PipeASIO for PipeWire |
 
 
 ## Known issues
