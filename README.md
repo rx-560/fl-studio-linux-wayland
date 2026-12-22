@@ -13,6 +13,7 @@ Current stack:
 - Microsoft Edge WebView2 for plugins such as Cymatics Corrosion and Dark Sky
 - FL Studio "Detach All Plugins" enabled to avoid embedded plugin rendering corruption
 - Wine shell32 patch to default file dialogs to Modified, newest-first sorting
+- PipeASIO as the FL Studio audio output device
 
 ## Fixes
 
@@ -24,6 +25,7 @@ Current stack:
 | Corrosion / Dark Sky black UI | WebView2 runtime |
 | Embedded Serum movement corruption | Enable "Detach All Plugins" |
 | Wine file dialogs reopening sorted by name | shell32 default-sort patch (Modified, newest first)
+| Audio crackling | Use PipeASIO for PipeWire |
 
 ## Wine base
 
